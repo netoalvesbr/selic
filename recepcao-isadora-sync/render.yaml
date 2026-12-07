@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: recepcao-isadora-sync
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: cd recepcao-isadora-sync && npm install --omit=dev
+    startCommand: cd recepcao-isadora-sync && npm start
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: isadora-presencas-sync
+          property: connectionString
+      - key: ADMIN_CODE
+        sync: false
+databases:
+  - name: isadora-presencas-sync
+    plan: free
+    region: virginia
+    postgresMajorVersion: '18'
+    databaseName: isadora_presencas_sync
+    user: isadora_presencas_sync_user
+    ipAllowList: []
